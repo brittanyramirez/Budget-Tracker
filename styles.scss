@@ -1,0 +1,304 @@
+//design variables 
+
+$primary-color: #663769; //heading 
+$bg-color: #f8f5ff;
+$text-color: #2d3436;
+$income-color: #00b894;
+$expense-color: #663769;
+$card-radius: 14px;
+$shadow-soft: 0 12px 25px rgba(0,0,0, 0.08);
+
+$font-family-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$spacing-unit: 1rem;
+
+
+//mixins
+
+//gradient mixin
+@mixin gradient($from, $to) {
+    background: linear-gradient(135deg, $from, $to);
+}
+
+//animation mixin
+@mixin fade-in($duration: 0.4s, $easing: ease, $distance: 12px) {
+    animation: fadeIn $duration $easing both;
+
+    @keyframes fadeIn {
+        from{
+            opacity: 0;
+            transform: translateY($distance);
+        }
+        to{
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+//global style 
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin:0;
+    min-height: 100vh;
+    font-family: $font-family-base;
+    color: $text-color;
+    //gradient mixin for bg
+    @include gradient(#f5f7ff, #f0ecff);
+}
+
+
+.app {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: $spacing-unit * 2;
+}
+
+//header
+
+.app__header {
+    text-align: center;
+    margin-bottom: $spacing-unit * 2;
+    @include fade-in();
+
+}
+
+.app__title {
+    //primary color variable on heading 
+    color: $primary-color;
+    font-size: 2.4rem;
+    margin-bottom: 0.5rem;
+}
+
+.app__subtitle {
+    margin: 0;
+    opacity: 0.8;
+}
+
+//summary cards
+.summary {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    gap: $spacing-unit;
+    margin-bottom: $spacing-unit * 2;
+
+    &__card {
+        background: white;
+        border-radius: $card-radius;
+        padding: $spacing-unit;
+        box-shadow: $shadow-soft;
+        text-align: center;
+
+        h2,
+        h3 {
+            margin-top: 0;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            opacity: 0.7;
+        }
+    }
+
+    &__card--budget {
+        border-left: 4px solid $primary-color;
+    }
+
+    &__card--income {
+        border-left: 4px solid $income-color;
+    }
+
+    &__card--expense {
+        border-left: 4px solid $expense-color;
+    }
+
+    &__value {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0.2rem 0 0;
+
+        &--income{
+            color:$income-color;
+        }
+
+        &--expense {
+            color: $expense-color;
+        }
+
+        &--budget {
+            color: $primary-color;
+        }
+    }
+}
+
+//forms
+.forms {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: $spacing-unit * 1.5;
+    margin-bottom: $spacing-unit * 2;
+}
+
+.card {
+    background:white;
+    border-radius: $card-radius;
+    padding: $spacing-unit * 1.5;
+    box-shadow: $shadow-soft;
+    @include fade-in(0.5s);
+
+    h2{
+        margin-top: 0;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: $spacing-unit;
+
+    label {
+        font-size: 0.9rem;
+        opacity: 0.8;
+    }
+
+    input {
+        padding: 0.6rem 0.8rem;
+        border-radius: 8px;
+        border: 1px solid rgba(0,0,0, 0.01);
+        font-size: 1rem;
+
+        &:focus {
+            outline: 2px solid lighten($primary-color, 20%);
+            border-color: transparent;
+        }
+    }
+}
+
+.btn {
+    display: inline-block;
+    width: 100%;
+    padding: 0.7rem 1rem;
+    border-radius: 999px;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.1s ease;
+
+    &--income {
+        background-color: $income-color;
+        color: whitesmoke;
+    }
+
+    &--expense {
+        background-color: $expense-color;
+        color:whitesmoke;
+    }
+
+    &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 16px rgba(0,0,0, 0.12);
+        opacity: 0.95;
+    }
+
+    &:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+}
+
+.form-error {
+    min-height: 1.2rem;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: $expense-color;
+}
+//lists
+
+.lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: $spacing-unit * 1.5;
+    margin-bottom: $spacing-unit * 2;
+}
+
+.item-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(0 ,0, 0, 0.05);
+
+    &__description {
+    font-size: 0.95rem;
+    }
+
+    &__amount {
+    font-weight: 600;
+    }
+}
+
+.lists--income .item__amount {
+    color: $income-color;
+}
+
+.lists--expense .item__amount {
+    color: $expense-color;
+}
+
+//reset button 
+.btn--reset {
+    background-color: #b73030;
+    color: whitesmoke;
+    margin-top: 1rem;
+
+    &:hover {
+        opacity: 0.85;
+    }
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer; 
+    font-size: 1rem;
+    margin-left: 10px;
+    opacity: .6;
+
+    &:hover {
+        opacity: 1;
+    }
+}
+
+#save-btn {
+    background-color: rgb(101, 183, 238);
+    color: white;
+    margin-top: 1rem;
+}
+
+//footer
+.app__footer {
+    text-align: center;
+    font-size: 0.85rem;
+    opacity: 0.7;
+    margin-top: $spacing-unit;
+}
+
+//responsive
+
+@media (max-width: 768px) {
+    .summary {
+        grid-template-columns: 1fr;
+    }
+}
+    
